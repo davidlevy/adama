@@ -70,7 +70,8 @@ const fr = {
   abme: 'Je l\u2019ai développé en pensant à ma ville, Ra\u2019anana : ses espaces verts et ses <b>aires de jeux</b>.',
   made: 'Conçu avec <i class="hr"></i> par David Lavy',
   abmail: 'Me contacter',
-  abme2: 'Fan de développement durable depuis tout petit, quand je regardais le commandant Cousteau et la Calypso.',
+  abme2:
+    'Fan de développement durable depuis tout petit, quand je regardais le commandant <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">Cousteau</a> et la légendaire <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">Calypso</a>.',
   abc: 'Adama est open source. Ajoute ta ville, corrige un bug, améliore le modèle : les contributions sont les bienvenues.',
   abback: 'Retour au site',
   cr: 'Données satellite',
@@ -186,7 +187,8 @@ const en: Messages = {
   abme: 'I built it thinking of my city, Ra\u2019anana: its green spaces and its <b>playgrounds</b>.',
   made: 'Made with <i class="hr"></i> by David Lavy',
   abmail: 'Get in touch',
-  abme2: 'A sustainability fan since I was little, watching Commander Cousteau and the Calypso.',
+  abme2:
+    'A sustainability fan since I was little, watching Commander <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">Cousteau</a> and the legendary <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">Calypso</a>.',
   abc: 'Adama is open source. Add your city, fix a bug, improve the model: contributions are welcome.',
   abback: 'Back to the site',
   cr: 'Satellite data',
@@ -298,7 +300,8 @@ const he: Messages = {
   abme: 'פיתחתי את זה מתוך מחשבה על העיר שלי, רעננה: המרחבים הירוקים שלה ו<b>מגרשי המשחקים</b> שלה.',
   made: 'נוצר באהבה <i class="hr"></i> על ידי David Lavy',
   abmail: 'ליצור קשר',
-  abme2: 'מגיל קטן אני חובב קיימות, מאז שצפיתי בקומנדר קוסטו ובספינה קליפסו.',
+  abme2:
+    'מגיל קטן אני חובב קיימות, מאז שצפיתי בקומנדר <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">קוסטו</a> ובספינה האגדית <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">קליפסו</a>.',
   abc: 'אדמה היא קוד פתוח. הוסיפו את העיר שלכם, תקנו באג, שפרו את המודל: תרומות יתקבלו בברכה.',
   abback: 'חזרה לאתר',
   cr: 'נתוני לוויין',
