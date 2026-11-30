@@ -13,7 +13,7 @@ interface Piece {
   long?: number[]; // one long held note per bar (piece 4)
   syn?: 1; // piece 3: bass, lead and drums
   drop?: 1; // piece 4: half-time drop near the end of the story
-  kal?: number[][]; // piece 5 (calm): a sparse kalimba phrase per chord, 16 slots of two steps (-1 = rest); no drums, no build-up, no drop
+  keys?: number[][]; // piece 5 (calm): a sparse felt-piano phrase per chord, 16 slots of two steps (-1 = rest); no drums, no build-up, no drop
 }
 interface MusicDeps {
   slug: string;
@@ -73,14 +73,14 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
       },
       {
         bpm: 70,
-        d: 45, // the pad of the first piece (A minor: Am9 Fmaj7 Cadd9 Gadd9, the one Ra'anana had) with a sparse kalimba on the pentatonic scale and nothing else: no bell melody, no drums, no build-up, no drop
+        d: 45, // the pad of the first piece (A minor: Am9 Fmaj7 Cadd9 Gadd9, the one Ra'anana had) with a sparse felt piano on the pentatonic scale and nothing else: no bell melody, no drums, no build-up, no drop
         ch: [
           [57, 0, 3, 7, 14],
           [53, 0, 4, 7, 11],
           [48, 0, 4, 7, 14],
           [55, 0, 4, 7, 14],
         ],
-        kal: [
+        keys: [
           [72, -1, 76, -1, -1, 79, -1, -1, 81, -1, -1, 76, -1, -1, -1, -1],
           [81, -1, -1, 76, -1, -1, 72, -1, 76, -1, -1, 79, -1, -1, -1, -1],
           [76, -1, -1, 79, -1, 74, -1, -1, 72, -1, -1, -1, 76, -1, 79, -1],
@@ -96,7 +96,7 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
       ls = Number(localStorage.getItem('adama_ms')) || 0;
     SEC = lc === null ? 0 : lc === slug ? ls : (ls + 1) % PRG.length;
     SEC = ((SEC % PRG.length) + PRG.length) % PRG.length;
-    if (slug === 'raanana') SEC = PRG.findIndex((x) => x.kal); // the calm piece belongs to Ra'anana
+    if (slug === 'raanana') SEC = PRG.findIndex((x) => x.keys); // the calm piece belongs to Ra'anana
     localStorage.setItem('adama_mc', slug);
     localStorage.setItem('adama_ms', String(SEC));
   } catch (e) {}
@@ -372,19 +372,28 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
       sub(t, m, [S * 5.5, S * 3, S * 3.6, S * 2][k], 0.34 * d);
     }
   };
-  // a kalimba: a soft plucked tine (triangle with a very short, high, inharmonic click), played with a slightly uneven touch and timing
-  const kalimba = (t: number, m: number, v: number) => {
+  // a felt piano: a few partials, the high ones dying first, a soft hammer thump and a gentle low-pass (a slightly uneven touch and timing).
+  // Played an octave lower than a kalimba would be: warm, not tinkling
+  const keys = (t: number, m: number, v: number) => {
     const f = hz(m);
-    tone(t, f, 1.7, 'triangle', v, 3000, bell, 0.003);
-    tone(t, f * 5.93, 0.07, 'sine', v * 0.22, 7000, bell, 0.001);
+    (
+      [
+        [1, 1, 2.8],
+        [2, 0.42, 1.8],
+        [3, 0.17, 1.2],
+        [4, 0.08, 0.8],
+        [5, 0.04, 0.5],
+      ] as [number, number, number][]
+    ).forEach(([k, a, d]) => tone(t, f * k * (1 + 0.0004 * k * k), d, 'sine', v * a, 3800, bell, 0.005));
+    noise(t, v * 0.5, 0.06, 'lowpass', 700, bell); // the hammer
   };
-  const kalimbaPhrase = (P: Piece, i: number, t: number, p: number, r: number) => {
+  const keysPhrase = (P: Piece, i: number, t: number, p: number, r: number) => {
     const kl = lv(p, 0.08);
     if (kl <= 0) return;
-    if (i % 32 === 0) kalimba(t, r + 24, 0.03 * kl); // the root, an octave and a half up, once per chord
+    if (i % 32 === 0) keys(t, r + 12, 0.034 * kl); // the root of the chord, once per chord
     if (i % 2) return;
-    const m = P.kal![Math.floor(i / 32) % P.kal!.length][(i % 32) / 2];
-    if (m > 0) kalimba(t + Math.random() * 0.012, m, (0.036 + Math.random() * 0.016) * kl);
+    const m = P.keys![Math.floor(i / 32) % P.keys!.length][(i % 32) / 2];
+    if (m > 0) keys(t + Math.random() * 0.012, m - 12, (0.04 + Math.random() * 0.018) * kl);
   };
   const play = (i: number, t: number, p: number) => {
     const P = PRG[SEC],
@@ -422,8 +431,8 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
           ),
         );
       const a = lv(p, 0.45);
-      if (a > 0 && !P.kal) swell(t, 32 * S, 0.025 * a, pad);
-      const k = P.syn || P.drop || P.kal ? 0 : lv(p, 0.78);
+      if (a > 0 && !P.keys) swell(t, 32 * S, 0.025 * a, pad);
+      const k = P.syn || P.drop || P.keys ? 0 : lv(p, 0.78);
       if (k > 0) {
         const o = ac.createOscillator(),
           g = ac.createGain();
@@ -447,8 +456,8 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
         sus(t, hz(m) * 1.004, 16 * S + 1.6, 'triangle', 0.02 * ml, 1800, bell, 1.2);
       }
     }
-    if (P.kal) kalimbaPhrase(P, i, t, p, r);
-    if (!P.syn && !P.drop && !P.kal && i % 8 === 0) {
+    if (P.keys) keysPhrase(P, i, t, p, r);
+    if (!P.syn && !P.drop && !P.keys && i % 8 === 0) {
       const m = P.mel![(i / 8) % 16],
         ml = lv(p, 0.2);
       if (ml > 0 && m > 0) {
