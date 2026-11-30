@@ -1,4 +1,4 @@
-// The pixel world of the city menu: the land as a grid of small squares, the cities as markers (the current one in white, the others in violet).
+// The pixel world of the city menu: the land as a grid of small squares, the cities as markers (the current one in white, the others in green).
 // Cities that are close together (Israel, Europe) form one cluster with its number. Pure drawing and geometry, no DOM state.
 import { WORLD } from '../../worldmask';
 import type { CityEntry } from './types';
@@ -68,7 +68,7 @@ export function drawLand(width: number, dpr: number): HTMLCanvasElement {
   return canvas;
 }
 
-/** One frame: the land, the violet markers, then the white marker of the current city with its pulse. `t` is in seconds. */
+/** One frame: the land, the green markers, then the white marker of the current city with its pulse. `t` is in seconds. */
 export function drawFrame(
   ctx: CanvasRenderingContext2D,
   land: HTMLCanvasElement,
@@ -99,11 +99,11 @@ export function drawFrame(
       y = k.y * cell,
       s = cell * (1.1 + Math.min(1.6, (k.members.length - 1) * 0.3)),
       hot = k === hovered;
-    ctx.fillStyle = `rgba(165,107,255,${hot ? 0.34 : 0.16})`;
+    ctx.fillStyle = `rgba(116,221,124,${hot ? 0.34 : 0.16})`;
     square(x, y, s * 2.4);
-    ctx.fillStyle = `rgba(165,107,255,${hot ? 0.5 : 0.28})`;
+    ctx.fillStyle = `rgba(116,221,124,${hot ? 0.5 : 0.28})`;
     square(x, y, s * 1.6);
-    ctx.fillStyle = hot ? '#c9a7ff' : '#a56bff';
+    ctx.fillStyle = hot ? '#b9f5be' : '#74dd7c';
     square(x, y, s);
     count(k, x, y, s, 'rgba(255,255,255,.85)');
   }

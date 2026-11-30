@@ -254,9 +254,13 @@ body.exp #abt {
 #shb.ok svg {
   display: none;
 }
+/* in explore mode the share button takes the bottom-right corner, on the timeline row: the rotate switch and the timeline make room for it */
 body.exp #shb {
   right: clamp(18px, 3vw, 44px);
-  bottom: 62px;
+  bottom: calc(clamp(10px, 1.8vh, 20px) + 5px);
+}
+body.exp .bottom {
+  right: calc(clamp(18px, 3vw, 44px) + 150px);
 }
 body.ab-open #shb {
   display: none;
@@ -266,7 +270,27 @@ body.ab-open #shb {
     right: 18px;
     bottom: 62px;
   }
+  /* a phone: a round icon in the same corner (the message widens it while it shows) */
   body.exp #shb {
-    bottom: 150px;
+    right: 18px;
+    bottom: calc(clamp(10px, 1.8vh, 20px) + 3px);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  body.exp #shb span {
+    display: none;
+  }
+  body.exp #shb.ok {
+    width: auto;
+    padding: 0 14px;
+    background: #0b0b0c;
+  }
+  body.exp #shb.ok span {
+    display: inline;
+  }
+  body.exp .bottom {
+    right: 66px;
   }
 }

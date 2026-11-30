@@ -8,6 +8,7 @@ import {IC,LT} from './data/icons';
 import {I18} from './i18n';
 import {initMusic} from './music';
 import {mountCityMenu} from './ui/city-menu/CityMenu';
+import {contactAddress} from './data/contact';
 import {ui} from './ui/store';
 
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
@@ -467,7 +468,7 @@ function story(){
   ['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,stop,{passive:true}));
   pb.onclick=()=>{if(window.__music&&!window.__music.on)window.__music(true);stop();document.body.classList.add('playing');const vh=vhpx(),end=SECH.slice(0,4).reduce((a,h)=>a+h,0)*vh,sp=end/40;let y=scrollY,last=performance.now();
     const step=t=>{y+=sp*Math.min(.05,(t-last)/1000);last=t;scrollTo(0,y);raf=y<end?requestAnimationFrame(step):(document.body.classList.remove('playing'),0)};raf=requestAnimationFrame(step)}}
-addEventListener('scroll',story,{passive:true});{const ab=v=>{document.body.classList.toggle('ab-open',v);if(v)playPixelLogo(document.getElementById('abl'))};{const a=document.getElementById('abmail'),c=[100, 118, 105, 100, 46, 108, 101, 118, 121, 43, 97, 100, 97, 109, 97, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109];a.onclick=e=>{if(a.dataset.on)return;e.preventDefault();const m=String.fromCharCode(...c);a.dataset.on='1';a.removeAttribute('data-i');a.textContent=m;a.href='mailto:'+m}}{const b=document.getElementById('lgb');b.onclick=e=>{e.stopPropagation();document.body.classList.toggle('lgon')};document.addEventListener('click',e=>{if(!e.target.closest('.lg'))document.body.classList.remove('lgon')})}document.getElementById('logo').onclick=e=>{e.preventDefault();ab(true)};document.getElementById('abt').onclick=()=>ab(true);['abx','abm'].forEach(i=>document.getElementById(i).onclick=()=>ab(false));addEventListener('keydown',e=>{if(e.key==='Escape')ab(false)})}addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>40),{passive:true});addEventListener('resize',story);
+addEventListener('scroll',story,{passive:true});{const ab=v=>{document.body.classList.toggle('ab-open',v);if(v)playPixelLogo(document.getElementById('abl'))};{const a=document.getElementById('abmail');a.onclick=e=>{if(a.dataset.on)return;e.preventDefault();const m=contactAddress();a.dataset.on='1';a.removeAttribute('data-i');a.textContent=m;a.href='mailto:'+m}}{const b=document.getElementById('lgb');b.onclick=e=>{e.stopPropagation();document.body.classList.toggle('lgon')};document.addEventListener('click',e=>{if(!e.target.closest('.lg'))document.body.classList.remove('lgon')})}document.getElementById('logo').onclick=e=>{e.preventDefault();ab(true)};document.getElementById('abt').onclick=()=>ab(true);['abx','abm'].forEach(i=>document.getElementById(i).onclick=()=>ab(false));addEventListener('keydown',e=>{if(e.key==='Escape')ab(false)})}addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>40),{passive:true});addEventListener('resize',story);
 const RELOAD='<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',setUp=()=>{upB.innerHTML=RELOAD;upB.title=upB.ariaLabel=ST[LG].back.replace('↑ ','')};setUp();
 window.__lh=()=>{setUp();cardKey=-1;story()};
 upB.onclick=()=>scrollTo({top:0,behavior:'smooth'});

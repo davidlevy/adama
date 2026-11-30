@@ -69,6 +69,9 @@ const fr = {
   ab4: 'Le bouton CHALEUR montre la température de surface en été (bande thermique Landsat, 100 m), comparée à la médiane de la ville : sans couleur, normal ; orange, plus chaud ; rouge, très chaud ; jaune pâle, le plus chaud. Disponible pour certaines villes.',
   abme: 'Je l\u2019ai développé en pensant à ma ville, Ra\u2019anana : ses espaces verts et ses <b>aires de jeux</b>.',
   made: 'Conçu avec <i class="hr"></i> par David Lavy',
+  askc: 'Demander une ville',
+  askcs: 'Adama : demande d\u2019une nouvelle ville',
+  askcb: 'Bonjour,\n\nJ\u2019aimerais voir cette ville dans Adama :\n\nVille et pays :\n\nMerci !',
   abmail: 'Me contacter',
   abme2:
     'Fan de développement durable depuis tout petit, quand je regardais le commandant <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">Cousteau</a> et la légendaire <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">Calypso</a>.',
@@ -186,6 +189,9 @@ const en: Messages = {
   ab4: 'The HEAT button shows summer surface temperature (Landsat thermal band, 100 m) against the city median: no colour is normal, orange is warmer, red is hot, pale yellow is the hottest. Available for some cities.',
   abme: 'I built it thinking of my city, Ra\u2019anana: its green spaces and its <b>playgrounds</b>.',
   made: 'Made with <i class="hr"></i> by David Lavy',
+  askc: 'Request a city',
+  askcs: 'Adama: a new city request',
+  askcb: 'Hello,\n\nI would like to see this city in Adama:\n\nCity and country:\n\nThanks!',
   abmail: 'Get in touch',
   abme2:
     'A sustainability fan since I was little, watching Commander <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">Cousteau</a> and the legendary <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">Calypso</a>.',
@@ -299,6 +305,9 @@ const he: Messages = {
   ab4: 'כפתור החום מציג את טמפרטורת פני השטח בקיץ (ערוץ תרמי של Landsat, 100 מ׳) ביחס לחציון העיר: בלי צבע – רגיל, כתום – חם יותר, אדום – חם מאוד, צהוב בהיר – החם ביותר. זמין בחלק מהערים.',
   abme: 'פיתחתי את זה מתוך מחשבה על העיר שלי, רעננה: המרחבים הירוקים שלה ו<b>מגרשי המשחקים</b> שלה.',
   made: 'נוצר באהבה <i class="hr"></i> על ידי David Lavy',
+  askc: 'בקשו עיר',
+  askcs: 'אדמה: בקשה לעיר חדשה',
+  askcb: 'שלום,\n\nהייתי רוצה לראות את העיר הזו באדמה:\n\nעיר ומדינה:\n\nתודה!',
   abmail: 'ליצור קשר',
   abme2:
     'מגיל קטן אני חובב קיימות, מאז שצפיתי בקומנדר <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">קוסטו</a> ובספינה האגדית <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">קליפסו</a>.',

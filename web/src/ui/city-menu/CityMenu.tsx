@@ -4,6 +4,7 @@ import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { CO } from '../../data/countries';
 import { cityName } from '../../data/cities';
+import { contactMailto } from '../../data/contact';
 import { CityList, matches, normalize } from './CityList';
 import { WorldMap } from './WorldMap';
 import { useLang, useT } from '../store';
@@ -159,6 +160,9 @@ function CityMenu({ api }: { api: MenuApi }) {
               </svg>
             </button>
           </div>
+          <button class="cma" type="button" onClick={() => (location.href = contactMailto(T('askcs'), T('askcb')))}>
+            {T('askc')}
+          </button>
         </div>
         <WorldMap api={menuApi} active={open && view === 'map'} />
         <CityList api={menuApi} query={query} onPick={() => setOpen(false)} />
