@@ -415,7 +415,7 @@ const bfB=document.getElementById('bf');bfB.onclick=()=>{lensOn=!lensOn;bfB.clas
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>ui.getState().setLang(b.dataset.l));
 ui.subscribe(state=>{if(state.lang!==LG){LG=state.lang;applyLang()}});   // the language buttons only set the store; the page and the components follow
 const compass=document.getElementById('cp');
-function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h);const asp=w/h,wide=w>900,s=wide?RD*Math.max(.8,.98/asp):RD*.97/asp;cam.left=-s*asp;cam.right=s*asp;cam.top=s;cam.bottom=-s;if(wide)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.setViewOffset(w,h,0,-h*.09,w,h);cam.updateProjectionMatrix()}
+function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h);const asp=w/h,wide=w>900,s=wide?RD*Math.max(.8,.98/asp):RD*.97/asp;cam.left=-s*asp;cam.right=s*asp;cam.top=s;cam.bottom=-s;if(wide)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.setViewOffset(w,h,0,document.body.classList.contains('exp')?-h*.09:h*.03,w,h);cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();document.getElementById('lw').style.display=HASW?'':'none';document.getElementById('lb').style.display=HASB?'':'none';document.getElementById('lf').style.display=cells.some(c=>c.lt===3)?'':'none';applyLang();update(tt);ctl.enabled=false;renderer.domElement.style.pointerEvents='none';
 let last=0,acc=0,DLY=null;
 // ---------- scroll story ----------
@@ -455,7 +455,7 @@ function story(){
   const vh=vhpx();let st=[],a=0;SECH.forEach(h=>{st.push(a*vh);a+=h});
   const y=scrollY;document.body.classList.toggle('top',y<60);let i=0;st.forEach((v,k)=>{if(y>=v-vh*25)i=k});
   const ex=i===4;
-  if(i!==secI||ex!==explore||cardKey!==i+LG){secI=i;if(ex!==explore){explore=ex;document.body.classList.toggle('exp',ex);ctl.enabled=ex;renderer.domElement.style.pointerEvents=ex?'auto':'none';if(!ex){hp=null;tip.style.display='none';hring.visible=false}if(ex){setCam();ctl.target.set(0,0,0);ctl.autoRotate=roEl.checked;tt=DLY!=null?DLY:yi0;DLY=null;sl.value=tt;dirty=true;if(pendingView){const f=pendingView;pendingView=null;f()}}else{syncFromCam();ctl.autoRotate=false}}cardKey=i+LG;renderCard(i)}
+  if(i!==secI||ex!==explore||cardKey!==i+LG){secI=i;if(ex!==explore){explore=ex;document.body.classList.toggle('exp',ex);resize();ctl.enabled=ex;renderer.domElement.style.pointerEvents=ex?'auto':'none';if(!ex){hp=null;tip.style.display='none';hring.visible=false}if(ex){setCam();ctl.target.set(0,0,0);ctl.autoRotate=roEl.checked;tt=DLY!=null?DLY:yi0;DLY=null;sl.value=tt;dirty=true;if(pendingView){const f=pendingView;pendingView=null;f()}}else{syncFromCam();ctl.autoRotate=false}}cardKey=i+LG;renderCard(i)}
   if(!explore){let t;const p1=cl((y-st[1])/((SECH[1]-100)*vh)),p2=cl((y-st[2])/((SECH[2]-100)*vh));
     if(y<st[1])t=0;else if(y<st[2])t=lerp(0,ib,ease(p1));else if(y<st[3])t=lerp(ib,yi0,ease(p2));else t=yi0;
     tt=t;sl.value=Math.round(t);dirty=true;lastY=y}
