@@ -15,6 +15,7 @@
   {"slug": "ramat-hasharon", "names": {"fr": "Ramat HaSharon", "en": "Ramat HaSharon", "he": "רמת השרון"}, "country": "IL", "crop": {"lat": 32.146, "lon": 34.839, "radius": 200}},
   {"slug": "holon", "names": {"fr": "Holon", "en": "Holon", "he": "חולון"}, "country": "IL", "crop": {"lat": 32.016, "lon": 34.787, "radius": 200}},
   {"slug": "bat-yam", "names": {"fr": "Bat Yam", "en": "Bat Yam", "he": "בת ים"}, "country": "IL"},
+  {"slug": "ramat-gan", "names": {"fr": "Ramat Gan", "en": "Ramat Gan", "he": "רמת גן"}, "country": "IL", "crop": {"lat": 32.0823, "lon": 34.8238, "radius": 150}},
   {"slug": "bnei-brak", "names": {"fr": "Bnei Brak", "en": "Bnei Brak", "he": "בני ברק"}, "country": "IL", "crop": {"lat": 32.084, "lon": 34.834, "radius": 175}},
   {"slug": "harish", "names": {"fr": "Harish", "en": "Harish", "he": "חריש"}, "country": "IL", "crop": {"lat": 32.458, "lon": 35.045, "radius": 175}},
   {"slug": "netanya", "names": {"fr": "Netanya", "en": "Netanya", "he": "נתניה"}, "country": "IL", "crop": {"lat": 32.3215, "lon": 34.8532, "radius": 250}},
