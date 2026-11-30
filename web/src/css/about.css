@@ -125,6 +125,12 @@ body.ab-open {
   color: #a56bff;
   font-weight: 400;
 }
+#ab .abme2 {
+  margin: 14px 0 0;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.45;
+  color: #9a9aa0;
+}
 #ab .abct {
   margin-top: 48px;
   padding-top: 28px;
