@@ -427,15 +427,15 @@ const gArr=YR.map((_,y)=>{let n=0;cells.forEach(c=>{if(c.in&&c.lt===0&&c.f>y)n++
 const lat0=(D.center?D.center[0]:(D.bbox[1]+D.bbox[3])/2).toFixed(2),lon0=(D.center?D.center[1]:(D.bbox[0]+D.bbox[2])/2).toFixed(2);
 const ARR='<svg class="ra" viewBox="0 0 14 14"><path d="M2 7h9.5M7.5 3 11.5 7 7.5 11"/></svg>';
 const ST={
-fr:{s0:()=>({k:nm0().toUpperCase()+' · '+lat0+'°N '+lon0+'°E',h:'Où est passé le vert ?',p:'Des images satellites gratuites, de '+YR[0]+' à '+YR[yi0]+'. Fais défiler.'}),
+fr:{s0:()=>({k:nm0().toUpperCase()+' · '+lat0+'°N '+lon0+'°E',h:'Où est passé le vert ?',p:'40 ans d\u2019images satellite en accès libre. Fais défiler.'}),
  s1:()=>({k:YR[ia]+ARR+YR[ib],b:'+'+Math.round(bArr[ib]-bArr[ia])+' pts',p:'de la ville est devenue bâtie en cinq ans. C\u2019est la plus forte poussée.',n:'Chaque bloc blanc vient de basculer.'}),
  s2:()=>{const d=bArr[yi0]-bArr[ib],n=yi0-ib;return{k:'DEPUIS '+YR[ib],b:'+'+Math.round(d)+' pts',p:'en '+n+' ans'+(n>0&&d/n<bestG/5?' : le rythme ralentit.':' : la ville continue de grandir.')}},
  s3:()=>({k:'CE QUI RESTE VERT',b:Math.round(gArr[yi0])+' %',g:1,p:'de la ville est encore verte, contre '+Math.round(gArr[0])+' % en '+YR[0]+'.',n:'Parcs, jardins, arbres et terrains. Les champs sont comptés à part.'}),back:'↑ Histoire'},
-en:{s0:()=>({k:nm0().toUpperCase()+' · '+lat0+'°N '+lon0+'°E',h:'Where did the green go?',p:'Free satellite images, from '+YR[0]+' to '+YR[yi0]+'. Scroll.'}),
+en:{s0:()=>({k:nm0().toUpperCase()+' · '+lat0+'°N '+lon0+'°E',h:'Where did the green go?',p:'40 years of open satellite imagery. Scroll.'}),
  s1:()=>({k:YR[ia]+ARR+YR[ib],b:'+'+Math.round(bArr[ib]-bArr[ia])+' pts',p:'of the city became built in five years. The biggest push.',n:'Each white block just flipped.'}),
  s2:()=>{const d=bArr[yi0]-bArr[ib],n=yi0-ib;return{k:'SINCE '+YR[ib],b:'+'+Math.round(d)+' pts',p:'in '+n+' years'+(n>0&&d/n<bestG/5?': the pace slows down.':': the city keeps growing.')}},
  s3:()=>({k:'WHAT STAYS GREEN',b:Math.round(gArr[yi0])+' %',g:1,p:'of the city is still green, down from '+Math.round(gArr[0])+' % in '+YR[0]+'.',n:'Parks, gardens, trees and open land. Fields are counted apart.'}),back:'↑ Story'},
-he:{s0:()=>({k:nm0()+' · '+lat0+'°N '+lon0+'°E',h:'לאן נעלם הירוק?',p:'תמונות לוויין חינמיות, מ־'+YR[0]+' עד '+YR[yi0]+'. גלול.'}),
+he:{s0:()=>({k:nm0()+' · '+lat0+'°N '+lon0+'°E',h:'לאן נעלם הירוק?',p:'40 שנות תמונות לוויין פתוחות לכולם. גלול.'}),
  s1:()=>({k:YR[ia]+ARR+YR[ib],b:'+'+Math.round(bArr[ib]-bArr[ia])+' pts',p:'מהעיר נבנו בחמש שנים. הדחיפה הגדולה ביותר.',n:'כל בלוק לבן הרגע התהפך.'}),
  s2:()=>{const d=bArr[yi0]-bArr[ib],n=yi0-ib;return{k:'מאז '+YR[ib],b:'+'+Math.round(d)+' pts',p:'ב־'+n+' שנים'+(n>0&&d/n<bestG/5?': הקצב מואט.':': העיר ממשיכה לגדול.')}},
  s3:()=>({k:'מה נשאר ירוק',b:Math.round(gArr[yi0])+' %',g:1,p:'מהעיר עדיין ירוק, לעומת '+Math.round(gArr[0])+' % ב־'+YR[0]+'.',n:'פארקים, גינות, עצים ושטח פתוח. שדות נספרים בנפרד.'}),back:'↑ סיפור'}};
@@ -515,7 +515,7 @@ story();window.__ready=true;window.__set=v=>{tt=v;sl.value=v;update(v)};
     {k:'air',enc:()=>airOn?[]:null,dec:(b,o)=>{o.air=1;return 0}},
     {k:'before',enc:()=>lensOn?[]:null,dec:(b,o)=>{o.before=1;return 0}},
     {k:'hoodsOff',enc:()=>hoodLabs.length&&!hoodsOn?[]:null,dec:(b,o)=>{o.hoodsOff=1;return 0}},
-    {k:'year',enc:()=>{const yi=Math.min(yi0,Math.max(0,Math.round(tt)));return yi===yi0?null:[YR[yi]-1980]},dec:(b,o)=>{o.y=1980+b[0];return 1}},
+    {k:'year',enc:()=>{if(!explore)return null;const yi=Math.min(yi0,Math.max(0,Math.round(tt)));return yi===yi0?null:[YR[yi]-1980]},dec:(b,o)=>{o.y=1980+b[0];return 1}},
     {k:'camera',enc:()=>explore?[Math.round(((ctl.getAzimuthalAngle()*180/Math.PI)%360+360)%360/360*256)&255,Math.max(0,Math.min(255,Math.round(ctl.getPolarAngle()*180/Math.PI))),Math.max(1,Math.min(255,Math.round(cam.zoom*10)))]:null,   // heading (1/256 turn), tilt (degrees), camera zoom (x10)
       dec:(b,o)=>{o.az=b[0]/256*2*Math.PI;o.pol=b[1]*Math.PI/180;o.zoom=b[2]/10;return 3}},
     {k:'point',enc:()=>{if(!explore||!meLL)return null;const la=u16((meLL[0]-D.bbox[1])*1e5),lo=u16((meLL[1]-D.bbox[0])*1e5);return[la>>8,la&255,lo>>8,lo&255]},   // 1e-5 degree from the south-west corner of the city (a city is under 0.65 degree wide)
