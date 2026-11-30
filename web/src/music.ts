@@ -87,6 +87,7 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
     mg!: GainNode,
     pad!: GainNode,
     bell!: GainNode,
+    wv!: GainNode,
     nb!: AudioBuffer,
     an!: AnalyserNode,
     vb!: ConvolverNode,
@@ -159,12 +160,17 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
     }
     const src = ac.createBufferSource(),
       lp = ac.createBiquadFilter(),
+      hp = ac.createBiquadFilter(),
       g = ac.createGain();
     src.buffer = wb;
     src.loop = true;
     lp.type = 'lowpass';
-    lp.frequency.value = 700;
-    g.gain.value = 0.07;
+    lp.frequency.value = 550;
+    hp.type = 'highpass'; // no rumble: a wave is a wash of air and water, not a bass
+    hp.frequency.value = 150;
+    g.gain.value = 0.035;
+    wv = ac.createGain(); // fades in with the music (see `set`)
+    wv.gain.value = 0;
     const swell = (hz: number, amt: number, target: AudioParam) => {
       const o = ac.createOscillator(),
         a = ac.createGain();
@@ -174,12 +180,15 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
       a.connect(target);
       o.start();
     };
-    swell(1 / 9, 0.05, g.gain); // level: 0.02 to 0.12
-    swell(1 / 13, 350, lp.frequency); // brighter foam on the crest
-    src.connect(lp);
+    swell(1 / 9, 0.022, g.gain); // level: 0.013 to 0.057
+    swell(1 / 11, 0.012, g.gain); // a second, slower swell: waves never repeat exactly
+    swell(1 / 9, 260, lp.frequency); // the foam is brighter on the crest
+    src.connect(hp);
+    hp.connect(lp);
     lp.connect(g);
-    g.connect(mg);
-    g.connect(vb);
+    g.connect(wv);
+    wv.connect(mg);
+    wv.connect(vb);
     src.start();
   };
   const tone = (
@@ -438,6 +447,11 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
       ac.resume();
       mg.gain.cancelScheduledValues(ac.currentTime);
       mg.gain.setTargetAtTime(vol(), ac.currentTime, 1.2);
+      if (wv) {
+        wv.gain.cancelScheduledValues(ac.currentTime);
+        wv.gain.setValueAtTime(0, ac.currentTime);
+        wv.gain.linearRampToValueAtTime(1, ac.currentTime + 12); // the waves rise slowly under the music
+      }
       ex = isExplore();
       if (!timer) {
         step = 0;
