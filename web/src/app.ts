@@ -543,10 +543,12 @@ story();window.__ready=true;window.__set=v=>{tt=v;sl.value=v;update(v)};
     return P};
   const deepLink=()=>PATHMODE?location.origin+ROOTP+D.slug+enc():location.origin+location.pathname+'#'+D.slug+enc();
   const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.classList.add('in'),10);setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),400)},2200)};
+  // GA4 'share' event (recommended event: method, content_type, item_id) through the Google Tag Manager data layer; the GTM container needs a custom-event trigger named 'share'
+  const trackShare=method=>{(window.dataLayer=window.dataLayer||[]).push({event:'share',method,content_type:'city',item_id:D.slug})};
   const share=async()=>{const url=deepLink();
-    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:document.title,url});return}catch(e){if(e&&e.name==='AbortError')return}}
-    try{await navigator.clipboard.writeText(url);toast(T('shc'))}catch(e){toast(url)}};shB.onclick=share;
-  {const b=document.getElementById('shb'),sp=b.querySelector('span');let tm=0;b.onclick=async()=>{const url=deepLink();let ok=true;try{await navigator.clipboard.writeText(url)}catch(e){ok=false;toast(url)}if(ok){sp.textContent=T('shc');b.classList.add('ok');clearTimeout(tm);tm=setTimeout(()=>{sp.textContent=T('shr');b.classList.remove('ok')},2200)}}}
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){trackShare('native_share');try{await navigator.share({title:document.title,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+    trackShare('copy_link');try{await navigator.clipboard.writeText(url);toast(T('shc'))}catch(e){toast(url)}};shB.onclick=share;
+  {const b=document.getElementById('shb'),sp=b.querySelector('span');let tm=0;b.onclick=async()=>{const url=deepLink();trackShare('copy_link_button');let ok=true;try{await navigator.clipboard.writeText(url)}catch(e){ok=false;toast(url)}if(ok){sp.textContent=T('shc');b.classList.add('ok');clearTimeout(tm);tm=setTimeout(()=>{sp.textContent=T('shr');b.classList.remove('ok')},2200)}}}
   const P=hashState();
   if(P){
     const i=YR.indexOf(P.y);if(i>=0){tt=i;sl.value=i;DLY=i}
