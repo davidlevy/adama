@@ -94,6 +94,10 @@
   .sh {
     display: none;
   }
+  /* the share button sits above About on a phone, the links row keeps its place */
+  .li {
+    right: calc(18px + 110px) !important; /* beats the desktop rule, which would push the longer line off the screen */
+  }
   /* the credits and the links row are for the home screen; in the story they would sit on the card */
   body:not(.top) .cr,
   body:not(.top) .li {

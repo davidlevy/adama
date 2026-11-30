@@ -176,7 +176,7 @@
 }
 .li {
   position: fixed;
-  right: calc(clamp(18px, 3vw, 44px) + 110px);
+  right: calc(clamp(18px, 3vw, 44px) + 250px);
   bottom: clamp(20px, 3.6vh, 34px);
   z-index: 20;
   display: flex;
@@ -252,7 +252,7 @@ body.exp .li {
   flex: none;
 }
 .li {
-  right: calc(clamp(18px, 3vw, 44px) + 200px) !important;
+  right: calc(clamp(18px, 3vw, 44px) + 236px) !important; /* leaves a margin to the share button */
 }
 .cml {
   width: min(1040px, 96vw);
