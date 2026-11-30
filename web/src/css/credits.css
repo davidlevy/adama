@@ -30,3 +30,13 @@
 body.exp .cr {
   display: none;
 }
+/* while the story plays by itself (Play button), the credits and the links row are hidden; any scroll, touch or key brings them back */
+body.playing .cr,
+body.playing .li {
+  opacity: 0;
+  pointer-events: none;
+}
+.cr,
+.li {
+  transition: opacity 0.4s;
+}
