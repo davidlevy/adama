@@ -325,7 +325,8 @@ body.exp .li {
   font-weight: 500;
   font-size: 24px;
   line-height: 1.1;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere; /* a long name wraps in its column instead of running over the next one */
 }
 .cmg li .ly {
   display: inline-flex;
@@ -619,4 +620,23 @@ body.exp .li {
 /* the page behind does not scroll while the city menu is open */
 body.cm-open {
   overflow: hidden;
+}
+/* the request-a-city button of the toolbar (list and map views); `.cm .cma` beats the `all: unset` of `.cm button` */
+.cm .cma {
+  flex: none;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #74dd7c;
+  background: none;
+  border: 1px solid #2f5a35;
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cm .cma:hover {
+  background: #74dd7c1a;
+  border-color: #74dd7c;
 }
