@@ -131,6 +131,15 @@ body.ab-open {
   line-height: 1.45;
   color: #9a9aa0;
 }
+#ab .abme2 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #55555b;
+  text-underline-offset: 3px;
+}
+#ab .abme2 a:hover {
+  color: #fff;
+}
 #ab .abct {
   margin-top: 48px;
   padding-top: 28px;
