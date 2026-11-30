@@ -1,0 +1,100 @@
+/* Phones (700px and less): layout fixes. Loaded last so they win over the desktop rules (a media rule in an earlier file lost to
+   the plain rule of a later file: the legend and the hero position of base.css never applied). */
+#lgb {
+  display: none;
+}
+@media (max-width: 700px) {
+  /* header: the name Adama only at load (visibility keeps the buttons at the right), the city centred on its own line */
+  body.exp .brand {
+    visibility: hidden;
+  }
+  .crumb {
+    top: 50px;
+  }
+  .hero {
+    top: 96px;
+  }
+  /* legend: a very discreet "i" opens it as a small panel */
+  .lg {
+    display: none;
+  }
+  body.lgon .lg {
+    display: flex;
+    position: fixed;
+    right: 18px;
+    top: 78px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(14, 14, 16, 0.98);
+    border: 1px solid #26262a;
+    pointer-events: auto;
+    z-index: 70;
+  }
+  #lgb {
+    display: block;
+    right: 18px;
+    top: 50px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid #3a3a40;
+    border-radius: 50%;
+    background: none;
+    color: #8f8f94;
+    font:
+      italic 500 12px/20px Georgia,
+      serif;
+    text-align: center;
+    opacity: 0.6;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  body.lgon #lgb {
+    opacity: 1;
+    color: #fff;
+  }
+  /* the air and rain curves are not shown (the layers themselves stay) */
+  body .air,
+  body.airon .air,
+  body .rain,
+  body.exp.rainon .rain {
+    display: none;
+  }
+  /* the buttons are one line that scrolls sideways */
+  .acts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    pointer-events: auto;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  [dir='rtl'] .acts {
+    -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(270deg, #000 calc(100% - 28px), transparent);
+  }
+  .acts::-webkit-scrollbar {
+    display: none;
+  }
+  .acts > *,
+  #posroot > * {
+    flex: none;
+  }
+  /* the timeline keeps the first and last year and the decades that have room */
+  .tk .n5 {
+    color: transparent;
+  }
+  /* the scroll hint would sit on the credits and the links row */
+  .sh {
+    display: none;
+  }
+  /* credits under the headline, never over it */
+  .cr {
+    max-width: calc(100vw - 150px);
+    bottom: 50px; /* above the GitHub / LinkedIn row */
+  }
+  #card {
+    bottom: 136px;
+  }
+}
