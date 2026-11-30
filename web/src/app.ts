@@ -569,7 +569,7 @@ story();window.__ready=true;window.__set=v=>{tt=v;sl.value=v;update(v)};
     m.classList.add('on');document.getElementById('mobok').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()})}}
 
 // ambient music (src/music.js)
-initMusic({slug:D.slug,T,isExplore:()=>explore,getProgress:()=>Math.min(1,scrollY/Math.max(1,SECH.slice(0,4).reduce((a,h)=>a+h,0)*vhpx()))});
+initMusic({slug:D.slug,T,sea:LAND?LAND.reduce((n,v)=>n+(v===1?1:0),0)>.05*LAND.length:false,isExplore:()=>explore,getProgress:()=>Math.min(1,scrollY/Math.max(1,SECH.slice(0,4).reduce((a,h)=>a+h,0)*vhpx()))});
 
 // clean screen: the legend and the language / share / sound buttons fade out when nobody touches the page for a few seconds
 // (the scroll of the Play button does not count as an interaction)

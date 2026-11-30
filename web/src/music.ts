@@ -19,9 +19,10 @@ interface MusicDeps {
   T: (key: string) => string;
   isExplore: () => boolean;
   getProgress: () => number;
+  sea?: boolean; // the city has a sea or a lake: slow waves are added under the music
 }
 
-export function initMusic({ slug, T, isExplore, getProgress }: MusicDeps) {
+export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
   const PRG: Piece[] = [
       {
         bpm: 70,
@@ -86,6 +87,7 @@ export function initMusic({ slug, T, isExplore, getProgress }: MusicDeps) {
     mg!: GainNode,
     pad!: GainNode,
     bell!: GainNode,
+    wv!: GainNode,
     nb!: AudioBuffer,
     an!: AnalyserNode,
     vb!: ConvolverNode,
@@ -145,6 +147,49 @@ export function initMusic({ slug, T, isExplore, getProgress }: MusicDeps) {
     nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
     const nd = nb.getChannelData(0);
     for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    if (sea) waves();
+  };
+  /** Waves: a loop of noise through a low-pass whose level and cut-off swell and fall slowly (two slow oscillators, about 9 s and 13 s). */
+  const waves = () => {
+    const wl = ac.sampleRate * 6,
+      wb = ac.createBuffer(2, wl, ac.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = wb.getChannelData(c);
+      let l = 0;
+      for (let i = 0; i < wl; i++) d[i] = l = l * 0.97 + (Math.random() * 2 - 1) * 0.3; // brown-ish noise
+    }
+    const src = ac.createBufferSource(),
+      lp = ac.createBiquadFilter(),
+      hp = ac.createBiquadFilter(),
+      g = ac.createGain();
+    src.buffer = wb;
+    src.loop = true;
+    lp.type = 'lowpass';
+    lp.frequency.value = 420;
+    hp.type = 'highpass'; // no rumble: a wave is a wash of air and water, not a bass
+    hp.frequency.value = 150;
+    g.gain.value = 0.016;
+    wv = ac.createGain(); // fades in with the music (see `set`)
+    wv.gain.value = 0;
+    const swell = (hz: number, amt: number, target: AudioParam) => {
+      const o = ac.createOscillator(),
+        a = ac.createGain();
+      o.frequency.value = hz;
+      a.gain.value = amt;
+      o.connect(a);
+      a.connect(target);
+      o.start();
+    };
+    swell(1 / 9, 0.008, g.gain); // level: 0 to 0.032, so the sea falls nearly silent between two waves (a constant noise sounds like wind)
+    swell(1 / 11, 0.008, g.gain); // a second, slower swell: waves never repeat exactly
+    swell(1 / 9, 180, lp.frequency); // the foam is brighter on the crest
+    src.connect(hp);
+    hp.connect(lp);
+    lp.connect(g);
+    g.connect(wv);
+    wv.connect(mg);
+    wv.connect(vb);
+    src.start();
   };
   const tone = (
     t: number,
@@ -402,6 +447,11 @@ export function initMusic({ slug, T, isExplore, getProgress }: MusicDeps) {
       ac.resume();
       mg.gain.cancelScheduledValues(ac.currentTime);
       mg.gain.setTargetAtTime(vol(), ac.currentTime, 1.2);
+      if (wv) {
+        wv.gain.cancelScheduledValues(ac.currentTime);
+        wv.gain.setValueAtTime(0, ac.currentTime);
+        wv.gain.setTargetAtTime(1, ac.currentTime + 8, 10); // silent for 8 s, then the waves rise slowly under the music
+      }
       ex = isExplore();
       if (!timer) {
         step = 0;
