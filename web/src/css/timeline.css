@@ -181,3 +181,11 @@
 .ui.bottom .rt {
   display: none;
 }
+/* the play button shows a rewind (two arrows pointing left): the years play backwards */
+#pl svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  fill: currentColor;
+}
