@@ -81,6 +81,14 @@
   #posroot > * {
     flex: none;
   }
+  /* the reset button comes first in the line (it was at the far end, out of sight), the rotate switch is not shown */
+  #up {
+    order: -1;
+    margin-inline-start: 0;
+  }
+  .ui.bottom .rt {
+    display: none;
+  }
   /* the timeline keeps the first and last year and the decades that have room */
   .tk .n5 {
     color: transparent;
