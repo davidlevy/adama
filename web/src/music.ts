@@ -165,10 +165,10 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
     src.buffer = wb;
     src.loop = true;
     lp.type = 'lowpass';
-    lp.frequency.value = 550;
+    lp.frequency.value = 420;
     hp.type = 'highpass'; // no rumble: a wave is a wash of air and water, not a bass
     hp.frequency.value = 150;
-    g.gain.value = 0.035;
+    g.gain.value = 0.016;
     wv = ac.createGain(); // fades in with the music (see `set`)
     wv.gain.value = 0;
     const swell = (hz: number, amt: number, target: AudioParam) => {
@@ -180,9 +180,9 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
       a.connect(target);
       o.start();
     };
-    swell(1 / 9, 0.022, g.gain); // level: 0.013 to 0.057
-    swell(1 / 11, 0.012, g.gain); // a second, slower swell: waves never repeat exactly
-    swell(1 / 9, 260, lp.frequency); // the foam is brighter on the crest
+    swell(1 / 9, 0.008, g.gain); // level: 0 to 0.032, so the sea falls nearly silent between two waves (a constant noise sounds like wind)
+    swell(1 / 11, 0.008, g.gain); // a second, slower swell: waves never repeat exactly
+    swell(1 / 9, 180, lp.frequency); // the foam is brighter on the crest
     src.connect(hp);
     hp.connect(lp);
     lp.connect(g);
@@ -450,7 +450,7 @@ export function initMusic({ slug, T, isExplore, getProgress, sea }: MusicDeps) {
       if (wv) {
         wv.gain.cancelScheduledValues(ac.currentTime);
         wv.gain.setValueAtTime(0, ac.currentTime);
-        wv.gain.linearRampToValueAtTime(1, ac.currentTime + 12); // the waves rise slowly under the music
+        wv.gain.setTargetAtTime(1, ac.currentTime + 8, 10); // silent for 8 s, then the waves rise slowly under the music
       }
       ex = isExplore();
       if (!timer) {
