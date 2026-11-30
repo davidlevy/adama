@@ -4,7 +4,7 @@ mobile_network.py : the observed mobile network of a city by year, as a coarse d
 
     python scripts/mobile_network.py --city "Ra'anana, Israel"      # run from satellite/, after satellite_city.py
 
-Source: OpenCelliD (https://opencellid.org, CC BY-SA 4.0), the country file of the Israeli MCC (425). Token in satellite/.env as
+Source: OpenCelliD (https://opencellid.org, CC BY-SA 4.0), the country file of the MCC of the city (425 Israel by default, --mcc 424 for the United Arab Emirates). Token in satellite/.env as
 OPENCELLID_TOKEN (never printed, never committed). The file is downloaded once into city_<name>/raw/opencellid/ and reused.
 
 Method: cells near the city (plus a margin) are kept (samples >= 3, range <= 5 km); cells of one operator within 40 m are one SITE
@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import satellite_city as sc  # noqa: E402
 
-MCC = 425
+MCC = 425              # Israel by default; --mcc for another country (424 = United Arab Emirates)
 BLOCK = 400            # metres
 SIGMA = 1.0            # in blocks (400 m)
 MARGIN = 1500          # metres around the city kept, so the mesh does not stop at the edge
@@ -56,17 +56,17 @@ def token():
     return t
 
 
-def fetch(folder):
+def fetch(folder, mcc=MCC):
     """Path of the country file, downloaded once (the daily quota is small)."""
     d = os.path.join(folder, "raw", "opencellid")
     os.makedirs(d, exist_ok=True)
-    path = os.path.join(d, "%d.csv.gz" % MCC)
+    path = os.path.join(d, "%d.csv.gz" % mcc)
     if os.path.exists(path):
         return path
     t = token()
     if not t:
         sys.exit("Put OPENCELLID_TOKEN in satellite/.env (free token at opencellid.org).")
-    r = requests.get(URL % (t, MCC), headers=sc.UA, timeout=300)
+    r = requests.get(URL % (t, mcc), headers=sc.UA, timeout=300)
     if r.status_code != 200 or r.content[:2] != b"\x1f\x8b":
         sys.exit("OpenCelliD answered HTTP %d (quota or token): try again later." % r.status_code)
     open(path, "wb").write(r.content)
@@ -173,6 +173,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--city", default="Ra'anana, Israel")
     ap.add_argument("--slug", help="city folder name (city_<slug>) when the name is not in latin letters")
+    ap.add_argument("--mcc", type=int, default=MCC, help="mobile country code of the city (425 Israel, 424 United Arab Emirates)")
     a = ap.parse_args()
     name = a.slug or sc.slug(a.city)
     folder = os.path.join(sc.data_root(), "city_" + name)
@@ -182,7 +183,7 @@ def main():
     cj = json.load(open(src, encoding="utf-8"))
     from rasterio.warp import transform
     to_xy = lambda lon, lat: tuple(v[0] for v in transform("EPSG:4326", cj["crs"], [lon], [lat]))   # noqa: E731
-    cells, newest = read_cells(fetch(folder), cj["bbox"], to_xy)
+    cells, newest = read_cells(fetch(folder, a.mcc), cj["bbox"], to_xy)
     if not cells:
         sys.exit("No OpenCelliD cell near this city.")
     sites = sites_of(cells)
