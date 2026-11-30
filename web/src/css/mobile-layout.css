@@ -5,9 +5,6 @@
 }
 @media (max-width: 700px) {
   /* header: the name Adama only at load (visibility keeps the buttons at the right), the city centred on its own line */
-  body.exp .brand {
-    visibility: hidden;
-  }
   .crumb {
     top: 50px;
   }
@@ -97,12 +94,45 @@
   .sh {
     display: none;
   }
+  /* the credits and the links row are for the home screen; in the story they would sit on the card */
+  body:not(.top) .cr,
+  body:not(.top) .li {
+    opacity: 0;
+    pointer-events: none;
+  }
   /* credits under the headline, never over it */
   .cr {
     max-width: calc(100vw - 150px);
     bottom: 50px; /* above the GitHub / LinkedIn row */
   }
-  #card {
+  body.top #card {
     bottom: 136px;
+  }
+  /* the story card is smaller and sits at the bottom, under the disk */
+  body:not(.top) #card {
+    bottom: 84px;
+  }
+  #card .kick {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #card .cbig {
+    font-size: 44px;
+    margin-bottom: 6px;
+  }
+  #card .cbig.sm,
+  #card .cbig.sm + p {
+    font-size: 24px;
+  }
+  #card p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  #card .note {
+    font-size: 12px;
+  }
+  /* the name Adama is for the home screen only */
+  body:not(.top) .brand {
+    visibility: hidden;
   }
 }
