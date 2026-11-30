@@ -291,6 +291,7 @@ body.exp .li {
 }
 .cmg li {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
@@ -313,8 +314,6 @@ body.exp .li {
   font-size: 24px;
   line-height: 1.1;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .cmg li .ly {
   display: inline-flex;

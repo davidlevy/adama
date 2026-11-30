@@ -74,7 +74,7 @@ export function CityList({ api, query, onPick }: Props) {
                 >
                   <span class="cn2">{nameOf(c)}</span>
                   <i class="ly">
-                    {(c.has ?? []).map((x) => (
+                    {(c.has ?? []).filter((x) => IC[x]).map((x) => (
                       <b key={x} title={T(LT[x])} dangerouslySetInnerHTML={{ __html: IC[x] }} />
                     ))}
                   </i>
