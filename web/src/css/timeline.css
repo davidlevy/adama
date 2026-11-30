@@ -177,3 +177,15 @@
 .tk div.on:before {
   background: #fff;
 }
+/* the rotate switch is not shown (the city still turns by itself after a pause) */
+.ui.bottom .rt {
+  display: none;
+}
+/* the play button shows a rewind (two arrows pointing left): the years play backwards */
+#pl svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  fill: currentColor;
+}

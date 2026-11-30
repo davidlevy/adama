@@ -338,9 +338,11 @@ function update(t){
   refreshTip(yi)}
 // timeline ticks every 5 years
 YR.forEach((y,i)=>{if(i===0||i===yi0||(y%5===0&&i>2&&yi0-i>2)){const d=document.createElement('div');d.dataset.idx=i;d.style.left=(i/yi0*100)+'%';d.textContent=y;if(i&&i<yi0&&(y%10||i<8||yi0-i<8))d.classList.add('n5');d.onclick=()=>{stop();tt=i;sl.value=i;update(i)};tkEl.appendChild(d)}});
-function stop(){run=false;pl.innerHTML='&#9664;';}
+// the button plays the years backwards (from now to the first year): a double arrow pointing left, a rewind; a pause sign while it runs
+const REW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12L2.5 12zM21 6v12l-8.5-6z"/></svg>';
+function stop(){run=false;pl.innerHTML=REW;}
 sl.oninput=()=>{stop();tt=+sl.value;update(tt)};
-pl.onclick=()=>{run=!run;pl.innerHTML=run?'&#10074;&#10074;':'&#9664;';if(run&&tt<=0)tt=yi0};
+pl.onclick=()=>{run=!run;pl.innerHTML=run?'&#10074;&#10074;':REW;if(run&&tt<=0)tt=yi0};
 const roEl=document.getElementById('ro');roEl.checked=true;ctl.autoRotate=true;ctl.autoRotateSpeed=.3;let idleT=0;
 roEl.onchange=e=>{ctl.autoRotate=e.target.checked;idleT=0};
 renderer.domElement.addEventListener('pointerdown',()=>{ctl.autoRotate=false;idleT=0});
@@ -469,9 +471,9 @@ function story(){
   pb.onclick=()=>{if(window.__music&&!window.__music.on)window.__music(true);stop();document.body.classList.add('playing');const vh=vhpx(),end=SECH.slice(0,4).reduce((a,h)=>a+h,0)*vh,sp=end/40;let y=scrollY,last=performance.now();
     const step=t=>{y+=sp*Math.min(.05,(t-last)/1000);last=t;scrollTo(0,y);raf=y<end?requestAnimationFrame(step):(document.body.classList.remove('playing'),0)};raf=requestAnimationFrame(step)}}
 addEventListener('scroll',story,{passive:true});{const ab=v=>{document.body.classList.toggle('ab-open',v);if(v)playPixelLogo(document.getElementById('abl'))};{const a=document.getElementById('abmail');a.onclick=e=>{if(a.dataset.on)return;e.preventDefault();const m=contactAddress();a.dataset.on='1';a.removeAttribute('data-i');a.textContent=m;a.href='mailto:'+m}}{const b=document.getElementById('lgb');b.onclick=e=>{e.stopPropagation();document.body.classList.toggle('lgon')};document.addEventListener('click',e=>{if(!e.target.closest('.lg'))document.body.classList.remove('lgon')})}document.getElementById('logo').onclick=e=>{e.preventDefault();ab(true)};document.getElementById('abt').onclick=()=>ab(true);['abx','abm'].forEach(i=>document.getElementById(i).onclick=()=>ab(false));addEventListener('keydown',e=>{if(e.key==='Escape')ab(false)})}addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>40),{passive:true});addEventListener('resize',story);
-const RELOAD='<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',setUp=()=>{upB.innerHTML=RELOAD;upB.title=upB.ariaLabel=ST[LG].back.replace('↑ ','')};setUp();
+const setUp=()=>{upB.textContent=T('replay');upB.title=upB.ariaLabel=ST[LG].back.replace('↑ ','')};setUp();
 window.__lh=()=>{setUp();cardKey=-1;story()};
-upB.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+upB.onclick=()=>{scrollTo({top:0,behavior:'smooth'});const t0=performance.now(),wait=()=>{if(scrollY<=2||performance.now()-t0>2500)document.getElementById('play').click();else requestAnimationFrame(wait)};requestAnimationFrame(wait)};   // Replay: back to the top, then the story plays by itself (the big Play button)
 
 function frame(n){const d=Math.min(.1,(n-last)/1000);last=n;
   if(run){acc+=d;if(acc>.16){acc=0;tt=Math.max(0,tt-1);sl.value=tt;update(tt);if(tt<=0)stop()}}
