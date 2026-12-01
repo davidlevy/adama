@@ -640,3 +640,69 @@ body.cm-open {
   background: #74dd7c1a;
   border-color: #74dd7c;
 }
+
+/* list view: the country is the handwritten title of a card, the cities are plain Geist (a long list of handwriting is slow to read);
+   the cards share the background of the panel and are separated by thin lines */
+.cml .cmg section {
+  padding: 10px 8px 8px;
+  border-radius: 14px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* a country split between two columns keeps its card in both */
+  margin: 0 0 12px;
+}
+.cml .cmg h4 {
+  font-family: 'Caveat', cursive;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8f8f94;
+  border-bottom: 0;
+  padding: 0 10px 6px;
+  margin: 0;
+}
+.cml .cmg h4 small {
+  font-family: Geist, system-ui, sans-serif;
+  font-size: 11px;
+  color: #77777d;
+  margin-inline-start: 6px;
+}
+.cmg li .cn2 {
+  font-family: Geist, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+.cmg li.on .cn2 {
+  font-weight: 500;
+}
+
+/* grid version: square cards that touch each other and the edges of the panel, thin lines between them */
+.cml .cmg {
+  column-gap: 0;
+  margin: 0 -18px -18px;
+  padding-top: 14px;
+}
+.cml .cmg section {
+  margin: 0;
+  padding: 12px 20px 14px;
+  border-radius: 0;
+  border-inline-end: 1px solid #2a2a30;
+}
+.cmg li {
+  border-radius: 0;
+}
+
+/* a long name wraps inside its own space and the layer icons stay on its right, never alone on a second line */
+.cmg li {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+.cmg li .ly {
+  margin-top: 4px;
+}
+.cmg li .cn2 {
+  flex: 1 1 0;
+  white-space: normal; /* beats the nowrap of the city names of the top bar (`.cml div .cn2`) */
+}

@@ -57,9 +57,7 @@ export function CityList({ api, query, onPick }: Props) {
           .sort((a, b) => nameOf(a).localeCompare(nameOf(b), lang));
         return (
           <section key={code}>
-            <h4>
-              {CTRY[lang][code]} · {cities.length}
-            </h4>
+            <h4>{CTRY[lang][code]}</h4>
             <ul>
               {cities.map((c) => (
                 <li
