@@ -640,3 +640,43 @@ body.cm-open {
   background: #74dd7c1a;
   border-color: #74dd7c;
 }
+
+/* list view: the country is the handwritten title of a card, the cities are plain Geist (a long list of handwriting is slow to read);
+   cards alternate between two backgrounds instead of being underlined */
+.cml .cmg section {
+  padding: 10px 8px 8px;
+  border-radius: 14px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* a country split between two columns keeps its card in both */
+  margin: 0 0 12px;
+}
+.cml .cmg section:nth-of-type(odd) {
+  background: rgba(255, 255, 255, 0.045);
+}
+.cml .cmg h4 {
+  font-family: 'Caveat', cursive;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #e8e8ec;
+  border-bottom: 0;
+  padding: 0 10px 6px;
+  margin: 0;
+}
+.cml .cmg h4 small {
+  font-family: Geist, system-ui, sans-serif;
+  font-size: 11px;
+  color: #77777d;
+  margin-inline-start: 6px;
+}
+.cmg li .cn2 {
+  font-family: Geist, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+.cmg li.on .cn2 {
+  font-weight: 500;
+}

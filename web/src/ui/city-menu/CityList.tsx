@@ -58,7 +58,7 @@ export function CityList({ api, query, onPick }: Props) {
         return (
           <section key={code}>
             <h4>
-              {CTRY[lang][code]} · {cities.length}
+              {CTRY[lang][code]} <small>{cities.length}</small>
             </h4>
             <ul>
               {cities.map((c) => (
