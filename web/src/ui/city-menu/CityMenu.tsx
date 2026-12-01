@@ -10,12 +10,14 @@ import { WorldMap } from './WorldMap';
 import { useLang, useT } from '../store';
 import type { MenuApi } from './types';
 
-type View = 'list' | 'map';
+type View = 'list' | 'map' | 'flat'; // by country, world map, one grid without countries
 const VIEW_KEY = 'adama-cmview'; // the last view is remembered; the map is the default
+const VIEWS: View[] = ['list', 'map', 'flat'];
 
 const readView = (): View => {
   try {
-    return localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'map';
+    const v = localStorage.getItem(VIEW_KEY) as View;
+    return VIEWS.includes(v) ? v : 'map';
   } catch {
     return 'map';
   }
@@ -85,7 +87,7 @@ function CityMenu({ api }: { api: MenuApi }) {
 
   const typing = (value: string) => {
     setQuery(value);
-    if (view === 'map') setView('list'); // typing shows the list (not remembered as the choice)
+    if (view === 'map') setView('list'); // typing shows a list (not remembered as the choice)
     if (panel.current) panel.current.scrollTop = 0;
   };
   const choose = (v: View) => {
@@ -159,13 +161,23 @@ function CityMenu({ api }: { api: MenuApi }) {
                 <path d="M1.8 7h10.4M7 1.8c-2.2 2.4-2.2 8 0 10.4M7 1.8c2.2 2.4 2.2 8 0 10.4" />
               </svg>
             </button>
+            <button
+              aria-pressed={view === 'flat'}
+              title={T('vflat')}
+              aria-label={T('vflat')}
+              onClick={() => choose('flat')}
+            >
+              <svg viewBox="0 0 14 14">
+                <path d="M2.5 2.5h3.5v3.5H2.5zM8 2.5h3.5v3.5H8zM2.5 8h3.5v3.5H2.5zM8 8h3.5v3.5H8z" />
+              </svg>
+            </button>
           </div>
           <button class="cma" type="button" onClick={() => (location.href = contactMailto(T('askcs'), T('askcb')))}>
             {T('askc')}
           </button>
         </div>
         <WorldMap api={menuApi} active={open && view === 'map'} />
-        <CityList api={menuApi} query={query} onPick={() => setOpen(false)} />
+        <CityList api={menuApi} query={query} flat={view === 'flat'} onPick={() => setOpen(false)} />
         <div class={atEnd ? 'cmf end' : 'cmf'} aria-hidden="true" />
       </div>
     </div>

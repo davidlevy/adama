@@ -481,6 +481,7 @@ body.exp .li {
   background: none;
 }
 .cml[data-view='list'] .cmm,
+.cml[data-view='flat'] .cmm,
 .cml[data-view='map'] .cmg {
   display: none;
 }
@@ -705,4 +706,17 @@ body.cm-open {
 .cmg li .cn2 {
   flex: 1 1 0;
   white-space: normal; /* beats the nowrap of the city names of the top bar (`.cml div .cn2`) */
+}
+
+/* third view: one alphabetical grid of cities, no country titles; same cells as the grouped list */
+.cml .cmg.flat {
+  columns: 4 200px;
+  column-gap: 0;
+}
+.cml .cmg.flat ul {
+  display: block;
+}
+.cmg.flat li {
+  border-radius: 0;
+  padding: 8px 20px;
 }
