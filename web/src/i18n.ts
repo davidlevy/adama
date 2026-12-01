@@ -75,7 +75,7 @@ const fr = {
   askcb: 'Bonjour,\n\nJ\u2019aimerais voir cette ville dans Adama :\n\nVille et pays :\n\nMerci !',
   abmail: 'Me contacter',
   abme2:
-    'Fan de développement durable depuis tout petit, quand je regardais le commandant <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">Cousteau</a> et la légendaire <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">Calypso</a>.',
+    'Fan de développement durable depuis tout petit, quand je regardais le commandant <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">Cousteau</a> et la légendaire <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">Calypso</a>, puis <a href="https://en.wikipedia.org/wiki/Nicolas_Hulot" target="_blank" rel="noopener">Nicolas Hulot</a> et son émission Ushuaïa.',
   abc: 'Adama est open source. Ajoute ta ville, corrige un bug, améliore le modèle : les contributions sont les bienvenues.',
   abback: 'Retour au site',
   cr: 'Données satellite',
@@ -196,7 +196,7 @@ const en: Messages = {
   askcb: 'Hello,\n\nI would like to see this city in Adama:\n\nCity and country:\n\nThanks!',
   abmail: 'Get in touch',
   abme2:
-    'A sustainability fan since I was little, watching Commander <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">Cousteau</a> and the legendary <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">Calypso</a>.',
+    'A sustainability fan since I was little, watching Commander <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">Cousteau</a> and the legendary <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">Calypso</a>, then <a href="https://en.wikipedia.org/wiki/Nicolas_Hulot" target="_blank" rel="noopener">Nicolas Hulot</a> and his show Ushuaïa.',
   abc: 'Adama is open source. Add your city, fix a bug, improve the model: contributions are welcome.',
   abback: 'Back to the site',
   cr: 'Satellite data',
@@ -313,7 +313,7 @@ const he: Messages = {
   askcb: 'שלום,\n\nהייתי רוצה לראות את העיר הזו באדמה:\n\nעיר ומדינה:\n\nתודה!',
   abmail: 'ליצור קשר',
   abme2:
-    'מגיל קטן אני חובב קיימות, מאז שצפיתי בקומנדר <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">קוסטו</a> ובספינה האגדית <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">קליפסו</a>.',
+    'מגיל קטן אני חובב קיימות, מאז שצפיתי בקומנדר <a href="https://en.wikipedia.org/wiki/Jacques_Cousteau" target="_blank" rel="noopener">קוסטו</a> ובספינה האגדית <a href="https://en.wikipedia.org/wiki/RV_Calypso" target="_blank" rel="noopener">קליפסו</a>, ואחר כך את <a href="https://en.wikipedia.org/wiki/Nicolas_Hulot" target="_blank" rel="noopener">ניקולא הולו</a> ואת תוכניתו אושואיה.',
   abc: 'אדמה היא קוד פתוח. הוסיפו את העיר שלכם, תקנו באג, שפרו את המודל: תרומות יתקבלו בברכה.',
   abback: 'חזרה לאתר',
   cr: 'נתוני לוויין',
