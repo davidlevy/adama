@@ -11,15 +11,15 @@ import { useLang, useT } from '../store';
 import type { MenuApi } from './types';
 
 type View = 'list' | 'map' | 'flat'; // by country, world map, one grid without countries
-const VIEW_KEY = 'adama-cmview'; // the last view is remembered; the map is the default
+const VIEW_KEY = 'adama-cmview'; // the last view is remembered; the list by country is the default
 const VIEWS: View[] = ['list', 'map', 'flat'];
 
 const readView = (): View => {
   try {
     const v = localStorage.getItem(VIEW_KEY) as View;
-    return VIEWS.includes(v) ? v : 'map';
+    return VIEWS.includes(v) ? v : 'list';
   } catch {
-    return 'map';
+    return 'list';
   }
 };
 const saveView = (v: View) => {
@@ -147,7 +147,7 @@ function CityMenu({ api }: { api: MenuApi }) {
               onClick={() => choose('list')}
             >
               <svg viewBox="0 0 14 14">
-                <path d="M2 3.5h10M2 7h10M2 10.5h10" />
+                <path d="M2.5 2.5h3.5v3.5H2.5zM8 2.5h3.5v3.5H8zM2.5 8h3.5v3.5H2.5zM8 8h3.5v3.5H8z" />
               </svg>
             </button>
             <button
@@ -168,7 +168,7 @@ function CityMenu({ api }: { api: MenuApi }) {
               onClick={() => choose('flat')}
             >
               <svg viewBox="0 0 14 14">
-                <path d="M2.5 2.5h3.5v3.5H2.5zM8 2.5h3.5v3.5H8zM2.5 8h3.5v3.5H2.5zM8 8h3.5v3.5H8z" />
+                <path d="M2 3.5h10M2 7h10M2 10.5h10" />
               </svg>
             </button>
           </div>
