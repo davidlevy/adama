@@ -24,6 +24,10 @@ export const CTRY: Record<Lang, Record<string, string>> = {
     JP: 'Japon',
     MA: 'Maroc',
     WB: 'Cisjordanie',
+    QA: 'Qatar',
+    BR: 'Brésil',
+    KE: 'Kenya',
+    AR: 'Argentine',
   },
   en: {
     IL: 'Israel',
@@ -48,6 +52,10 @@ export const CTRY: Record<Lang, Record<string, string>> = {
     JP: 'Japan',
     MA: 'Morocco',
     WB: 'West Bank',
+    QA: 'Qatar',
+    BR: 'Brazil',
+    KE: 'Kenya',
+    AR: 'Argentina',
   },
   he: {
     IL: 'ישראל',
@@ -72,6 +80,10 @@ export const CTRY: Record<Lang, Record<string, string>> = {
     JP: 'יפן',
     MA: 'מרוקו',
     WB: 'יהודה ושומרון',
+    QA: 'קטאר',
+    BR: 'ברזיל',
+    KE: 'קניה',
+    AR: 'ארגנטינה',
   },
 };
 /** Country names of a country code (IL when the city has none). */

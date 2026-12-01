@@ -53,5 +53,18 @@
   {"slug": "yakutsk", "names": {"fr": "Iakoutsk", "en": "Yakutsk", "he": "יקוטסק"}, "country": "RU"},
   {"slug": "novosibirsk", "names": {"fr": "Novossibirsk", "en": "Novosibirsk", "he": "נובוסיבירסק"}, "country": "RU"},
   {"slug": "sapporo", "names": {"fr": "Sapporo", "en": "Sapporo", "he": "סאפורו"}, "country": "JP"},
-  {"slug": "qumran", "names": {"fr": "Qumrân", "en": "Qumran", "he": "קומראן"}, "country": "WB", "crop": {"lat": 31.7345, "lon": 35.482, "radius": 170}}
+  {"slug": "qumran", "names": {"fr": "Qumrân", "en": "Qumran", "he": "קומראן"}, "country": "WB", "crop": {"lat": 31.7345, "lon": 35.482, "radius": 170}},
+
+{"slug": "abu-dhabi", "names": {"fr": "Abou Dhabi", "en": "Abu Dhabi", "he": "אבו דאבי"}, "country": "AE"},
+
+{"slug": "doha", "names": {"fr": "Doha", "en": "Doha", "he": "דוחה"}, "country": "QA"},
+
+{"slug": "manaus", "names": {"fr": "Manaus", "en": "Manaus", "he": "מנאוס"}, "country": "BR"},
+
+{"slug": "cancun", "names": {"fr": "Cancún", "en": "Cancún", "he": "קנקון"}, "country": "MX"},
+
+{"slug": "ushuaia", "names": {"fr": "Ushuaïa", "en": "Ushuaia", "he": "אושואיה"}, "country": "AR"},
+
+{"slug": "brasilia", "names": {"fr": "Brasilia", "en": "Brasília", "he": "ברזיליה"}, "country": "BR"}
+
 ]
